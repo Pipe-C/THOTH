@@ -1,9 +1,9 @@
 // ─────────────────────────────────────────────────────────────
-// lib/repositories/documentRepository.ts — Acceso al fondo documental
+// lib/repositories/documentRepository.ts — Document store access
 // ─────────────────────────────────────────────────────────────
-// Capa de repositorio: aísla a los servicios de los detalles del
-// cliente de Supabase (pgvector). Si más adelante cambia el motor
-// vectorial, solo se reescribe este archivo.
+// Repository layer: isolates services from Supabase (pgvector)
+// client details. If the vector engine changes later, only
+// this file is rewritten.
 // ─────────────────────────────────────────────────────────────
 
 import {
@@ -13,14 +13,14 @@ import {
 } from '../supabase.js';
 import type { VectorSearchResult } from '../types.js';
 
-/** Re-exporta el umbral de similitud para no filtrar el SDK a los servicios. */
+/** Re-exports similarity threshold so the SDK is not leaked to services. */
 export { SIMILARITY_THRESHOLD };
 
 /**
- * Recupera los fragmentos institucionales más similares a `query`.
+ * Retrieves institutional chunks most similar to `query`.
  *
- * @param query Texto de la consulta del usuario.
- * @param topK  Número máximo de fragmentos a recuperar.
+ * @param query User query text.
+ * @param topK  Maximum number of chunks to retrieve.
  */
 export async function findSimilarChunks(
   query: string,
@@ -29,7 +29,7 @@ export async function findSimilarChunks(
   return searchDocuments(query, topK);
 }
 
-/** Verifica que la base vectorial esté accesible (usado en health-check). */
+/** Checks that the vector database is accessible (used in health-check). */
 export async function isReachable(): Promise<boolean> {
   return pingSupabase();
 }

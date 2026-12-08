@@ -1,8 +1,8 @@
 // ─────────────────────────────────────────────────────────────
-// lib/services/serviceResult.ts — Resultado de servicio tipado
+// lib/services/serviceResult.ts — Typed service result
 // ─────────────────────────────────────────────────────────────
-// Permite que los servicios devuelvan errores de validación/negocio
-// sin acoplarse a Express/Vercel: el controlador traduce a HTTP.
+// Allows services to return validation/business errors without
+// coupling to Express/Vercel: controllers handle HTTP status mapping.
 // ─────────────────────────────────────────────────────────────
 
 import type { ErrorCodeType } from '../response.js';
@@ -11,12 +11,12 @@ export type ServiceResult<T> =
   | { ok: true; data: T }
   | { ok: false; status: number; code: ErrorCodeType; message: string };
 
-/** Construye un resultado exitoso. */
+/** Constructs a successful service result. */
 export function success<T>(data: T): ServiceResult<T> {
   return { ok: true, data };
 }
 
-/** Construye un resultado de error de negocio con su status HTTP sugerido. */
+/** Constructs a business failure service result with suggested HTTP status. */
 export function failure(
   status: number,
   code: ErrorCodeType,

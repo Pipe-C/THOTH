@@ -1,9 +1,9 @@
 // ─────────────────────────────────────────────────────────────
-// lib/services/ragService.ts — Resolución de contexto RAG híbrido
+// lib/services/ragService.ts — Hybrid RAG context resolution
 // ─────────────────────────────────────────────────────────────
-// Decide el contexto final combinando la búsqueda institucional
-// (Supabase pgvector) con la búsqueda web (Tavily) como fallback.
-// Principio: la web nunca reemplaza al fondo institucional.
+// Determines final context by combining institutional search
+// (Supabase pgvector) with web search (Tavily) as fallback.
+// Rule: web search never replaces institutional material.
 // ─────────────────────────────────────────────────────────────
 
 import { DEFAULT_TOP_K } from '../config.js';
@@ -20,8 +20,8 @@ export interface HybridContextResult {
 }
 
 /**
- * Obtiene contexto web (Tavily) como complemento. Si no hay API key
- * configurada o la llamada falla, degrada silenciosamente a cadena vacía.
+ * Retrieves web context (Tavily) as complement. If API key is not
+ * set or call fails, gracefully degrades to empty string.
  */
 async function fetchWebContext(query: string): Promise<string> {
   const tavilyKey = process.env.TAVILY_API_KEY;
@@ -61,8 +61,8 @@ async function fetchWebContext(query: string): Promise<string> {
 }
 
 /**
- * Determina si hace falta complementar con web: cuando no hay
- * fragmentos institucionales relevantes o el tema exige vigencia.
+ * Determines whether web complement is needed: when relevant
+ * institutional chunks are missing or the topic requires current events.
  */
 function shouldFetchWebContext(
   prompt: string,
@@ -77,7 +77,7 @@ function shouldFetchWebContext(
   );
 }
 
-/** Resuelve el contexto combinado institucional + web para un prompt. */
+/** Resolves combined institutional + web context for a prompt. */
 export async function resolveHybridContext(
   prompt: string,
 ): Promise<HybridContextResult> {

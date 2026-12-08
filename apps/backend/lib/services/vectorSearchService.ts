@@ -1,17 +1,17 @@
 // ─────────────────────────────────────────────────────────────
-// lib/services/vectorSearchService.ts — Búsqueda vectorial
+// lib/services/vectorSearchService.ts — Vector search service
 // ─────────────────────────────────────────────────────────────
-// Orquesta la búsqueda semántica sobre el fondo institucional.
+// Orchestrates semantic search over institutional document store.
 // ─────────────────────────────────────────────────────────────
 
 import { findSimilarChunks } from '../repositories/documentRepository.js';
 import type { VectorSearchResult } from '../types.js';
 
 /**
- * Realiza la búsqueda por similitud coseno y devuelve los fragmentos.
+ * Performs cosine similarity search and returns matching chunks.
  *
- * @param query Texto ya normalizado por el controlador.
- * @param topK  Número máximo de resultados.
+ * @param query Query text normalized by controller.
+ * @param topK  Maximum number of results.
  */
 export async function performVectorSearch(
   query: string,

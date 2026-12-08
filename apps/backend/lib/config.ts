@@ -1,23 +1,23 @@
 // ─────────────────────────────────────────────────────────────
-// lib/config.ts — Constantes de configuración de TOTH
+// lib/config.ts — TOTH configuration constants
 // ─────────────────────────────────────────────────────────────
-// Fuente única de verdad para valores compartidos por rutas,
-// controladores, servicios y repositorios. Evita "magic strings"
-// repetidos por el código (ej. el id del modelo LLM o los límites
-// de paginación de la búsqueda vectorial).
+// Single source of truth for values shared across routes,
+// controllers, services, and repositories. Prevents "magic strings"
+// repeated across the codebase (e.g. LLM model id or vector search
+// pagination limits).
 // ─────────────────────────────────────────────────────────────
 
-/** Versión de la API embebida en cada respuesta. */
+/** API version embedded in every response. */
 export const API_VERSION = 'v1' as const;
 
-/** Id del modelo Groq (OpenAI GPT-OSS) usado por la capa LLM. */
+/** Id of the Groq model (OpenAI GPT-OSS) used by the LLM layer. */
 export const LLM_MODEL_ID = 'openai/gpt-oss-120b';
 
-/** Número por defecto de fragmentos institucionales recuperados por el RAG. */
+/** Default number of institutional chunks retrieved by RAG. */
 export const DEFAULT_TOP_K = 5;
 
-/** Tope máximo para el parámetro `topK` del endpoint de búsqueda vectorial. */
+/** Maximum limit for the `topK` parameter in the vector search endpoint. */
 export const MAX_TOP_K = 20;
 
-/** Intentos máximos de regeneración del filtro anti-cliché. */
+/** Maximum regeneration attempts for the anti-cliché filter. */
 export const MAX_REGENERATION_ATTEMPTS = 2;

@@ -1,8 +1,8 @@
 // ─────────────────────────────────────────────────────────────
-// lib/services/healthService.ts — Estado de los servicios externos
+// lib/services/healthService.ts — External service health status
 // ─────────────────────────────────────────────────────────────
-// Consulta en paralelo Supabase y Groq con timeout, y arma el
-// reporte de salud del sistema consumido por el health-check.
+// Queries Supabase and Groq in parallel with a timeout and builds
+// system health report consumed by the health-check endpoint.
 // ─────────────────────────────────────────────────────────────
 
 import { API_VERSION } from '../config.js';
@@ -19,7 +19,7 @@ export interface SystemHealth {
   environment: string;
 }
 
-/** Ejecuta un ping con límite de tiempo para no colgar el health-check. */
+/** Executes ping with timeout limit to avoid hanging health-check. */
 async function withTimeout(
   name: string,
   ping: () => Promise<boolean>,
@@ -51,7 +51,7 @@ async function withTimeout(
   }
 }
 
-/** Arma el reporte de salud agregando Supabase y Groq. */
+/** Builds health report combining Supabase and Groq status. */
 export async function getSystemHealth(): Promise<SystemHealth> {
   const startTime = Date.now();
 
