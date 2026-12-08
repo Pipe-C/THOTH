@@ -1,11 +1,11 @@
 // ─────────────────────────────────────────────────────────────
-// lib/controllers/generateController.ts — RAG Controlller + generation
+// lib/controllers/generateController.ts — RAG Controller + generation
 // POST /api/v1/generate
 // ─────────────────────────────────────────────────────────────
 // Complete flow:
 //  1. Validates payload entry.
 //  2. Resolves hybrid context (institutional + web).
-//  3. Generates with LLM applying anti-cliche filter.
+//  3. Generates with LLM applying anti-cliché filter.
 //  4. Returns a sanitized response with origin metadata.
 // ─────────────────────────────────────────────────────────────
 
@@ -38,7 +38,7 @@ interface ValidationResult {
   data?: GenerateRequest;
 }
 
-/** Validates /generate payload: required camps, profile and doc type. */
+/** Validates /generate payload: required fields, profile and doc type. */
 function validateGeneratePayload(
   body: Partial<GenerateRequest>,
 ): ValidationResult {
@@ -86,7 +86,7 @@ function validateGeneratePayload(
 
 // ─── Error handling ───────────────────────────────────────
 
-/** Translates error with prefix of the dependencies to HTTP codes. */
+/** Translates dependency errors (identified by message prefix) to HTTP codes. */
 function handleGenerateError(res: VercelResponse, err: unknown): void {
   const message = err instanceof Error ? err.message : String(err);
 

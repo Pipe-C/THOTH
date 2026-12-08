@@ -1,5 +1,5 @@
 // ─────────────────────────────────────────────────────────────
-// lib/controllers/vectorSearchController.ts — Vectorial search controller
+// lib/controllers/vectorSearchController.ts — Vector search controller
 // ─────────────────────────────────────────────────────────────
 
 import type { VercelRequest, VercelResponse } from '@vercel/node';
@@ -9,14 +9,14 @@ import { SIMILARITY_THRESHOLD } from '../repositories/documentRepository.js';
 import { performVectorSearch } from '../services/vectorSearchService.js';
 import type { VectorSearchRequest } from '../types.js';
 
-/** POST /api/v1/vector-search — institutional semantic search . */
+/** POST /api/v1/vector-search — institutional semantic search. */
 export async function handleVectorSearch(
   req: VercelRequest,
   res: VercelResponse,
 ): Promise<void> {
   const body = req.body as Partial<VectorSearchRequest>;
 
-  // 1. Validates required camps.
+  // 1. Validates required fields.
   const missing = requireFields(body as VectorSearchRequest, ['query']);
   if (missing.length > 0) {
     sendError(res, 400, ErrorCode.MISSING_FIELDS, 'El campo "query" es requerido.');
@@ -25,7 +25,7 @@ export async function handleVectorSearch(
 
   const { query, topK: rawTopK } = body as VectorSearchRequest;
 
-  // 2. Validates that consults does not come empty.
+  // 2. Validates query is not empty.
   if (!query.trim()) {
     sendError(
       res,
@@ -36,7 +36,7 @@ export async function handleVectorSearch(
     return;
   }
 
-  // 3. Normalizes topK within stated limits.
+  // 3. Normalizes topK within configured limits.
   const topK =
     rawTopK !== undefined
       ? Math.min(Math.max(1, rawTopK), MAX_TOP_K)

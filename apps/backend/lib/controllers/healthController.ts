@@ -6,7 +6,7 @@ import type { VercelRequest, VercelResponse } from '@vercel/node';
 import { ErrorCode, sendError, sendSuccess } from '../response.js';
 import { getSystemHealth } from '../services/healthService.js';
 
-/** GET /api/v1/health — reports state of Supabase and Groq. */
+/** GET /api/v1/health — reports status of Supabase and Groq. */
 export async function handleHealth(
   _req: VercelRequest,
   res: VercelResponse,

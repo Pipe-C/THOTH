@@ -1,11 +1,10 @@
 // ─────────────────────────────────────────────────────────────
-// lib/services/generationService.ts — Generación + filtro anti-cliché
+// lib/services/generationService.ts — Generation + anti-cliché filter
 // ─────────────────────────────────────────────────────────────
-// Invoca el LLM a través del llmRepository y aplica el filtro
-// anti-cliché: si detecta muletillas, reintenta la generación con
-// un prompt de corrección (lógica determinística, sin gasto extra
-// de cuota más allá de los reintentos acotados).
-// Ver: COMPORTAMIENTO_DEL_ASISTENTE.md, secciones 3 y 8.
+// Invokes LLM via llmRepository and applies anti-cliché filter:
+// if filler words are detected, retries generation with a correction
+// prompt (deterministic logic with bounded attempts).
+// See: COMPORTAMIENTO_DEL_ASISTENTE.md, sections 3 and 8.
 // ─────────────────────────────────────────────────────────────
 
 import { analyzeText, buildRegenerationPrompt } from '../antiClicheFilter.js';
@@ -15,7 +14,7 @@ import {
   type GroqGenerateParams,
 } from '../repositories/llmRepository.js';
 
-/** Parámetros de entrada del pipeline de generación con calidad. */
+/** Input parameters for quality generation pipeline. */
 export type GenerationQualityParams = GroqGenerateParams;
 
 export interface GenerationQualityResult {
@@ -24,8 +23,8 @@ export interface GenerationQualityResult {
 }
 
 /**
- * Genera contenido y lo re-genera tantas veces (hasta el máximo) como
- * sea necesario hasta que pase el filtro anti-cliché.
+ * Generates content and regenerates (up to maximum attempts) as
+ * needed until it passes the anti-cliché filter.
  */
 export async function generateWithQualityFilter(
   params: GenerationQualityParams,

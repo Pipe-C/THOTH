@@ -1,8 +1,8 @@
 // ─────────────────────────────────────────────────────────────
-// lib/repositories/llmRepository.ts — Acceso al modelo de lenguaje
+// lib/repositories/llmRepository.ts — Language model access
 // ─────────────────────────────────────────────────────────────
-// Capa de repositorio: aísla a los servicios del SDK de Groq.
-// Los servicios piden "completar un prompt" sin conocer el proveedor.
+// Repository layer: isolates services from the Groq SDK.
+// Services request "prompt completion" without knowing the provider.
 // ─────────────────────────────────────────────────────────────
 
 import {
@@ -15,8 +15,8 @@ import {
 export type { GroqGenerateParams, GroqGenerateResult };
 
 /**
- * Solicita al modelo la generación de contenido con el prompt y el
- * contexto ya construidos.
+ * Requests content generation from the model with prompt and context
+ * already constructed.
  */
 export async function complete(
   params: GroqGenerateParams,
@@ -24,7 +24,7 @@ export async function complete(
   return generateContent(params);
 }
 
-/** Verifica que el proveedor LLM esté accesible (usado en health-check). */
+/** Checks that the LLM provider is accessible (used in health-check). */
 export async function isReachable(): Promise<boolean> {
   return pingGroq();
 }

@@ -1,9 +1,9 @@
 // ─────────────────────────────────────────────────────────────
-// lib/routes/defineRoute.ts — Fábrica de rutas
+// lib/routes/defineRoute.ts — Route factory
 // ─────────────────────────────────────────────────────────────
-// Envuelve un controlador con la verificación de método HTTP.
-// Los archivos de api/v1 usan esta fábrica, de modo que la ruta
-// queda declarativa y el controlador se enfoca en la lógica.
+// Wraps a controller with HTTP method validation.
+// Files in api/v1 use this factory to keep route files declarative
+// and let controllers focus on logic.
 // ─────────────────────────────────────────────────────────────
 
 import type { VercelRequest, VercelResponse } from '@vercel/node';
@@ -15,10 +15,10 @@ export type RouteHandler = (
 ) => void | Promise<void>;
 
 /**
- * Crea el handler exportable de una ruta, validando el método.
+ * Creates an exportable route handler with method validation.
  *
- * @param allowed Método(s) HTTP admitidos.
- * @param handler Controlador que produce la respuesta.
+ * @param allowed Allowed HTTP method(s).
+ * @param handler Controller function that produces the response.
  */
 export function defineRoute(
   allowed: string | string[],
